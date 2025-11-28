@@ -1,0 +1,144 @@
+# Liquor Store Inventory System (Tabagie Belvedere)
+
+This is a portfolio project - a full-stack web application for managing liquor store inventory.
+
+## Project Structure
+
+```
+E437FP/
+├── backend/          # Java Spring Boot REST API (Port 8000)
+├── frontend/         # React UI (Port 3000)
+└── README            # This file
+```
+
+## Technology Stack
+
+**Backend:**
+- Java 11
+- Spring Boot 2.7.14
+- H2 Database (file-based, persistent)
+- Maven
+
+**Frontend:**
+- React 19.1.0
+- Bootstrap 5.3.6
+- Create React App
+
+## Prerequisites
+
+- **Java 11 or higher** - Check with `java -version`
+- **Node.js and npm** - Check with `node -v` and `npm -v`
+- **Maven** (optional - pre-built JAR available)
+
+## Quick Start
+
+### 1. Start the Backend Server
+
+Navigate to the backend directory and run the pre-built JAR:
+
+```powershell
+cd backend
+java -jar target\LiquorSearch-1.0-SNAPSHOT.jar
+```
+
+Or if you have Maven installed:
+
+```powershell
+cd backend
+mvn spring-boot:run
+```
+
+The backend will start on **http://localhost:8000**
+
+**Backend Features:**
+- REST API: `http://localhost:8000/api/inventory`
+- H2 Console: `http://localhost:8000/h2-console`
+  - JDBC URL: `jdbc:h2:file:./data/liquorstore`
+  - Username: `sa`
+  - Password: (leave empty)
+
+### 2. Start the Frontend Server
+
+In a new terminal, navigate to the frontend directory:
+
+```powershell
+cd frontend
+npm start
+```
+
+The React app will start on **http://localhost:3000** and open automatically in your browser.
+
+## Features
+
+- View inventory organized by container type (Bottles, Cans, Packs)
+- 22 products from brands: Heineken, Corona, Budweiser, Stella Artois, Bavaria Holland, Sapporo
+- Full CRUD operations via REST API
+- Persistent data storage with H2 database
+- Responsive UI with sidebar navigation
+
+## Database Information
+
+- **Location**: `backend/data/liquorstore.mv.db`
+- **Type**: H2 file-based database
+- **Persistence**: Data persists across server restarts
+- **Reset**: To reset the database, stop the backend, delete files in `backend/data/`, and restart
+
+### Access H2 Database Console
+
+You can view and modify the database directly through the H2 Console web interface:
+
+1. **Ensure the backend server is running**
+2. **Open your browser** and navigate to: **http://localhost:8000/h2-console**
+3. **Use these connection settings:**
+   - **JDBC URL**: `jdbc:h2:file:./data/liquorstore`
+   - **User Name**: `sa`
+   - **Password**: (leave empty)
+   - **Driver Class**: `org.h2.Driver` (auto-selected)
+4. Click **Connect**
+
+**What you can do in H2 Console:**
+- View all tables: `SELECT * FROM liquor`
+- Insert data manually: `INSERT INTO liquor (name, container_type, abv, quantity) VALUES ('New Product', 'bottle', 5.0, 10)`
+- Update records: `UPDATE liquor SET quantity = 100 WHERE id = 1`
+- Delete records: `DELETE FROM liquor WHERE id = 5`
+- Execute any SQL queries
+
+**Alternative:** Use external database tools like DBeaver or IntelliJ Database Tools with the connection string:
+```
+jdbc:h2:file:C:/Users/[YourUsername]/Projects/E437FP/backend/data/liquorstore
+```
+
+## Troubleshooting
+
+**Backend won't start:**
+- Ensure Java 11+ is installed
+- Check if port 8000 is already in use
+- Verify you're in the `backend` directory when running the JAR
+
+**Frontend won't start:**
+- Run `npm install` in the frontend directory if dependencies are missing
+- Check if port 3000 is already in use
+- Clear node_modules and reinstall: `rm -r node_modules; npm install`
+
+**Connection issues:**
+- Ensure both backend and frontend are running
+- Backend must be started before making API calls from the frontend
+- Check browser console for CORS or network errors
+
+## Development
+
+**Rebuild Backend:**
+```powershell
+cd backend
+mvn clean package
+```
+
+**Build Frontend for Production:**
+```powershell
+cd frontend
+npm run build
+```
+
+## Project Contributors
+
+ECSE 437 Fall 2023 Final Project

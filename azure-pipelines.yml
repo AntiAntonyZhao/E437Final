@@ -1,0 +1,23 @@
+trigger:
+  - frontend
+  - backend
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: Docker@2
+    displayName: Build backend
+    inputs:
+      repository: backend
+      command: build
+      Dockerfile: backend/Dockerfile
+      tags: latest
+
+  - task: Docker@2
+    displayName: Build frontend
+    inputs:
+      repository: frontend
+      command: build
+      Dockerfile: frontend/Dockerfile
+      tags: latest

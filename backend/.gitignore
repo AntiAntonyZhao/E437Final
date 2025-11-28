@@ -1,0 +1,26 @@
+# Maven build files
+target/
+!target/classes/schema.sql
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files (H2)
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Logs
+*.log
+
+# Compiled files
+*.class
